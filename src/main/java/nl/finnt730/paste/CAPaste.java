@@ -5,7 +5,7 @@ public final class CAPaste extends MCLogs {
     public String getResultURL(String content) throws java.io.IOException {
         String sup = super.getResultURL(content);
         if (sup == null) return null;
-        return sup.replace("mclo.gs/", "kostromdan.dev/paste/mclogs/");
+        return sup.replace("mclo.gs/", "p.kdan.dev/");
     }
 
     @Override

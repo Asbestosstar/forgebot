@@ -47,3 +47,7 @@ prod.db
 logs/forgebot-errors.log
 logs/forgebot-io.log
 logs/forgebot.log
+
+# Local coding-agent state
+.claude/
+.vibesolaris/

@@ -16,16 +16,15 @@ public final class PastesDev implements PasteSite {
 
     private static final String API_BASE_URL = "https://api.pastes.dev/";
     private static final String USER_AGENT = "ForgeBot (https://github.com/FinnT730/forgebot)";
-    private static final int MAX_GZIPPED_SIZE_BYTES = 15 * 1024 * 1024; // 15MB for gzipped content
+    private static final int MAX_SIZE_BYTES = 50 * 1024 * 1024; // Pastes.dev limit: 50 MiB
     
     @Override
     public boolean largeEnough(String content) {
-        // No line limit for bytebin instances
-        // Check if content can be compressed under 15MB
+        // Pastes.dev applies its request-size limit to the compressed HTTP
+        // body. Enforce that same limit before uploading.
         try {
             byte[] contentBytes = content.getBytes(StandardCharsets.UTF_8);
-            byte[] compressed = Global.compressGZIP(contentBytes);
-            return compressed.length <= MAX_GZIPPED_SIZE_BYTES;
+            return Global.compressGZIP(contentBytes).length <= MAX_SIZE_BYTES;
         } catch (Exception e) {
             return false;
         }

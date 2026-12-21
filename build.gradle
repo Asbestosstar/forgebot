@@ -6,6 +6,13 @@ plugins {
 group = 'nl.finnt730'
 version = '1.0-SNAPSHOT'
 
+// Compile Java 17-compatible bytecode using whichever JDK runs Gradle.
+// Gradle 9.1 itself requires Java 17 or newer; this release target does not
+// require a separately installed JDK 17 when building with a newer JDK.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
 repositories {
     mavenCentral()
     flatDir {

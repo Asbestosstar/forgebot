@@ -96,7 +96,6 @@ public final class Main {
                     Commands.message("Upload to cdpaste"),
                     Commands.message("Upload to pastesdev"),
                     Commands.message("Upload to capaste"),
-                    Commands.message("Upload to gnomebot"),
                     Commands.message("Upload to mmd")
                 ).queue(
                     success -> discordLogger.info("Application commands registered successfully"),

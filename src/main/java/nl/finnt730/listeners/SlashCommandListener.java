@@ -27,8 +27,8 @@ import java.util.regex.Pattern;
 
 public class SlashCommandListener extends ListenerAdapter {
     private static final Logger logger = LoggerFactory.getLogger("nl.finnt730.slashcommands");
-    private static final Set<String> PASTE_SITES = Set.of("mclogs", "gnomebot", "capaste", "cdpaste", "mmd", "pastesdev");
-    private static final Set<String> MCLOGS_INSTANCES = Set.of("mclogs", "gnomebot", "capaste");
+    private static final Set<String> PASTE_SITES = Set.of("mclogs", "capaste", "cdpaste", "mmd", "pastesdev");
+    private static final Set<String> MCLOGS_INSTANCES = Set.of("mclogs", "capaste");
     private static final Set<String> MANAGED_COMMANDS = Set.of("register", "alias", "delete", "description");
     private static final Map<String, String> AUTOCOMPLETE_OPTIONS = Map.of(
             "exec", "trickname",
@@ -244,8 +244,7 @@ public class SlashCommandListener extends ListenerAdapter {
                         String id = PasteReader.getMcLogsId(link);
                         if (id != null) {
                             String baseUrl = switch (siteId) {
-                                case "gnomebot" -> "https://gnomebot.dev/paste/mclogs/";
-                                case "capaste" -> "https://kostromdan.dev/paste/mclogs/";
+                                case "capaste" -> "https://p.kdan.dev/";
                                 default -> "https://mclo.gs/";
                             };
                             if (!first) response.append(" | ");
@@ -295,8 +294,7 @@ public class SlashCommandListener extends ListenerAdapter {
                         String id = PasteReader.getMcLogsId(link);
                         if (id != null) {
                             String baseUrl = switch (siteId) {
-                                case "gnomebot" -> "https://gnomebot.dev/paste/mclogs/";
-                                case "capaste" -> "https://kostromdan.dev/paste/mclogs/";
+                                case "capaste" -> "https://p.kdan.dev/";
                                 default -> "https://mclo.gs/";
                             };
                             if (!first) response.append(" | ");
